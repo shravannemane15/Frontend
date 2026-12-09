@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rasoi Kitchen — Pune | Indian Dining</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Toggle sidebar navigation"
+        aria-controls="siteSidebar"
+        aria-expanded="false"
+      >
+        <span aria-hidden="true">&#9776;</span>
+      </button>
+
+      <a href="#carouselCard" class="brand-logo" id="brandLogo" aria-label="Rasoi Kitchen home">
+        <svg class="brand-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path
+            d="M8.5 19.5V16.2C6.4 15.5 5 13.6 5 11.4C5 8.7 7.1 6.6 9.8 6.6C10.5 6.6 11.1 6.7 11.7 7C12.3 5.8 13.5 5 14.9 5C16.3 5 17.5 5.8 18.1 7C18.7 6.7 19.3 6.6 20 6.6C22.7 6.6 24.8 8.7 24.8 11.4C24.8 13.6 23.4 15.5 21.3 16.2V19.5H8.5Z"
+            fill="#FFFFFF"
+            stroke="#1A1A1A"
+            stroke-width="1.6"
+            stroke-linejoin="round"
+          />
+          <rect x="8.5" y="19.5" width="12.8" height="3.2" rx="1" fill="#FFF0E6" stroke="#EA580C" stroke-width="1.5" />
+        </svg>
+        <span class="brand-name">Rasoi<span class="brand-accent">Kitchen</span></span>
+      </a>
+    </div>
+
+    <div class="header-filters" role="group" aria-label="Menu category filter">
+      <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="filter-pill" data-filter="starters" aria-pressed="false">Starters</button>
+      <button type="button" class="filter-pill" data-filter="mains" aria-pressed="false">Mains</button>
+      <button type="button" class="filter-pill" data-filter="desserts" aria-pressed="false">Desserts</button>
+    </div>
+
+    <div class="status-badge" aria-label="Open today from 11 AM to 11 PM">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span class="status-text">Open Today <span class="status-hours">&middot; 11 AM&ndash;11 PM</span></span>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+  <aside class="site-sidebar" id="siteSidebar" aria-label="Primary navigation">
+    <nav class="sidebar-nav">
+      <p class="sidebar-section-label">Kitchen</p>
+      <ul class="nav-list">
+        <li>
+          <a href="#carouselCard" class="nav-link is-active" data-target="carouselCard" aria-current="page">
+            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M3 9.5L10 3.5L17 9.5V16.5C17 17.0523 16.5523 17.5 16 17.5H4C3.44772 17.5 3 17.0523 3 16.5V9.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+              <path d="M7.5 17.5V11.5H12.5V17.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+            </svg>
+            <span>Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="#popularCard" class="nav-link" data-target="popularCard">
+            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4 14C4 10.6863 6.68629 8 10 8C13.3137 8 16 10.6863 16 14H4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+              <path d="M10 6V8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              <path d="M2.5 16H17.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+            <span>Menu</span>
+          </a>
+        </li>
+        <li>
+          <a href="#specialsCard" class="nav-link" data-target="specialsCard">
+            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M10 2.5L12.1 7.2L17.2 7.8L13.4 11.3L14.4 16.4L10 13.9L5.6 16.4L6.6 11.3L2.8 7.8L7.9 7.2L10 2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+            </svg>
+            <span>Specials</span>
+          </a>
+        </li>
+        <li>
+          <a href="#reviewsCard" class="nav-link" data-target="reviewsCard">
+            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M3.5 4.5H16.5C17.0523 4.5 17.5 4.94772 17.5 5.5V13.5C17.5 14.0523 17.0523 14.5 16.5 14.5H7.5L3.5 17.5V5.5C3.5 4.94772 3.94772 4.5 4.5 4.5H3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+            </svg>
+            <span>Reviews</span>
+          </a>
+        </li>
+        <li>
+          <a href="#infoCard" class="nav-link" data-target="infoCard">
+            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M10 17.5C10 17.5 15.5 12.6 15.5 8.5C15.5 5.46243 13.0376 3 10 3C6.96243 3 4.5 5.46243 4.5 8.5C4.5 12.6 10 17.5 10 17.5Z" stroke="currentColor" stroke-width="1.6" />
+              <circle cx="10" cy="8.5" r="2" stroke="currentColor" stroke-width="1.6" />
+            </svg>
+            <span>Contact</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-mood" aria-hidden="true">
+        <svg class="mood-hat" width="46" height="40" viewBox="0 0 46 40" fill="none">
+          <path
+            d="M14 27V21.5C10.4 20.5 8 17.4 8 13.8C8 9.6 11.4 6.2 15.6 6.2C16.8 6.2 18 6.5 19 7C20.1 4.6 22.5 3 25.3 3C28.1 3 30.5 4.6 31.6 7C32.6 6.5 33.8 6.2 35 6.2C39.2 6.2 42.6 9.6 42.6 13.8C42.6 17.4 40.2 20.5 36.6 21.5V27H14Z"
+            stroke="#EA580C"
+            stroke-width="1.8"
+            stroke-linejoin="round"
+          />
+          <rect x="14" y="27" width="22.6" height="5" rx="1.5" fill="#FFF0E6" stroke="#EA580C" stroke-width="1.6" />
+          <path d="M25.3 12V19M20 14L21 19M30.6 14L29.6 19" stroke="#EA580C" stroke-width="1.3" stroke-linecap="round" opacity="0.65" />
+        </svg>
+        <p class="mood-text">Good Food<br />Good Mood</p>
+      </div>
+
+      <div class="sidebar-footer" id="sidebarLocation">
+        <svg class="location-pin" width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M10 17.5C10 17.5 15.5 12.6 15.5 8.5C15.5 5.46243 13.0376 3 10 3C6.96243 3 4.5 5.46243 4.5 8.5C4.5 12.6 10 17.5 10 17.5Z" fill="#EA580C" />
+          <circle cx="10" cy="8.5" r="2.1" fill="#FFFFFF" />
+        </svg>
+        <span class="sidebar-meta">Koregaon Park, Pune</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="container-grid">
+      <!-- Container 1: 3-slide Indian Dish Carousel with Dots -->
+      <section class="card card--carousel" id="carouselCard" aria-label="Featured Indian dishes">
+        <div class="carousel-viewport">
+          <div class="carousel-track" id="carouselTrack">
+            <figure class="carousel-slide">
+              <img
+                src="https://plus.unsplash.com/premium_photo-1698500035173-fdea60f9294e?auto=format&fit=crop&w=1000&q=80"
+                alt="Traditional Indian thali platter served in brass bowls"
+              />
+              <figcaption class="carousel-overlay">
+                <span class="carousel-pill">Chef's Platter</span>
+                <h2 class="carousel-title">Homestyle Indian Thali</h2>
+                <p class="carousel-subtitle">Balanced. Warm. Authentic.</p>
+                <a href="#specialsCard" class="carousel-cta">Order Now <span aria-hidden="true">&rarr;</span></a>
+              </figcaption>
+            </figure>
+
+            <figure class="carousel-slide">
+              <img
+                src="https://images.unsplash.com/photo-1630409346824-4f0e7b080087?auto=format&fit=crop&w=1000&q=80"
+                alt="Aromatic spiced Indian dum biryani garnished with herbs"
+              />
+              <figcaption class="carousel-overlay">
+                <span class="carousel-pill">Slow Cooked</span>
+                <h2 class="carousel-title">Spiced Dum Biryani</h2>
+                <p class="carousel-subtitle">Fragrant. Tender. Hand-sealed.</p>
+                <a href="#specialsCard" class="carousel-cta">Order Now <span aria-hidden="true">&rarr;</span></a>
+              </figcaption>
+            </figure>
+
+            <figure class="carousel-slide">
+              <img
+                src="https://images.unsplash.com/photo-1727280376746-b89107a5b0df?auto=format&fit=crop&w=1000&q=80"
+                alt="Charcoal roasted tandoori skewers served with mint chutney"
+              />
+              <figcaption class="carousel-overlay">
+                <span class="carousel-pill">Clay Oven</span>
+                <h2 class="carousel-title">Charcoal Tandoori Platter</h2>
+                <p class="carousel-subtitle">Smoky. Spicy. Irresistible.</p>
+                <a href="#specialsCard" class="carousel-cta">Order Now <span aria-hidden="true">&rarr;</span></a>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="carousel-dots" role="tablist" aria-label="Carousel slide selector">
+            <button
+              type="button"
+              class="carousel-dot is-active"
+              data-slide="0"
+              role="tab"
+              aria-selected="true"
+              aria-label="Show slide 1: Homestyle Indian Thali"
+            ></button>
+            <button
+              type="button"
+              class="carousel-dot"
+              data-slide="1"
+              role="tab"
+              aria-selected="false"
+              aria-label="Show slide 2: Spiced Dum Biryani"
+            ></button>
+            <button
+              type="button"
+              class="carousel-dot"
+              data-slide="2"
+              role="tab"
+              aria-selected="false"
+              aria-label="Show slide 3: Charcoal Tandoori Platter"
+            ></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Container 2: Media + Overlapping Tag + Text -->
+      <article class="card card--editorial" id="spicesCard" aria-label="Fresh House Spices">
+        <div class="editorial-media">
+          <img
+            src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=900&q=80"
+            alt="Rich spiced Indian curry served in a warm ceramic bowl"
+          />
+          <span class="editorial-tag">Kitchen Craft</span>
+        </div>
+        <div class="editorial-body">
+          <h2 class="editorial-title">Fresh House Spices</h2>
+          <p class="editorial-desc">
+            Our masalas are roasted and ground fresh every morning for authentic regional taste.
+          </p>
+        </div>
+      </article>
+
+      <!-- Container 3: Overlapping Arrows + Lime Pill + Counter -->
+      <section class="card card--slider" id="popularCard" aria-label="Popular dishes">
+        <div class="slider-stage">
+          <button
+            type="button"
+            class="slider-arrow slider-arrow--overlay slider-arrow--prev"
+            id="sliderPrev"
+            aria-label="Previous dish"
+          >
+            <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M11.25 4.25L6.5 9L11.25 13.75" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <div class="slider-frame">
+            <img
+              id="sliderImage"
+              src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=900&q=80"
+              alt="Crispy Masala Dosa served with coconut chutney and sambar"
+            />
+          </div>
+
+          <button
+            type="button"
+            class="slider-arrow slider-arrow--overlay slider-arrow--next"
+            id="sliderNext"
+            aria-label="Next dish"
+          >
+            <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M6.75 4.25L11.5 9L6.75 13.75" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="slider-caption" id="sliderCaption" aria-live="polite">
+          <div class="slider-meta-row">
+            <h2 class="slider-title" id="sliderTitle">Masala Dosa</h2>
+            <span class="slider-counter"><span aria-hidden="true">&#128293;</span> <span id="sliderCounter">1 / 3</span></span>
+          </div>
+          <p class="slider-desc" id="sliderDesc">
+            Crisp fermented rice crepe filled with spiced potato masala, coconut chutney, and hot sambar.
+          </p>
+        </div>
+      </section>
+
+      <!-- Container 4: Visit Rasoi Kitchen -->
+      <section class="card card--info" id="infoCard" aria-label="Restaurant information">
+        <div class="info-media">
+          <img
+            src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80"
+            alt="Warm and welcoming dining room at Rasoi Kitchen"
+          />
+        </div>
+
+        <div class="info-heading-row">
+          <span class="info-utensil-badge" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+              <path d="M6.5 3V9M4.5 3V7C4.5 8.1 5.4 9 6.5 9C7.6 9 8.5 8.1 8.5 7V3M6.5 9V17" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" />
+              <path d="M13.5 3V17M13.5 3C15.2 3 16 4.8 16 7.5C16 9.5 14.8 10.5 13.5 10.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+          </span>
+          <h2 class="info-title">Visit Rasoi Kitchen</h2>
+        </div>
+
+        <div class="info-bottom-row">
+          <ul class="info-facts">
+            <li>
+              <span class="fact-dot" aria-hidden="true"></span>
+              <span>Timings: 11 AM &ndash; 11 PM</span>
+            </li>
+            <li>
+              <span class="fact-dot" aria-hidden="true"></span>
+              <span>Dine-In &amp; Takeaway</span>
+            </li>
+            <li>
+              <span class="fact-dot" aria-hidden="true"></span>
+              <span>Pure Veg &amp; Non-Veg Kitchen</span>
+            </li>
+          </ul>
+
+          <a href="#sidebarLocation" class="visit-btn" id="visitUsBtn">
+            Visit Us <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Container 5: Button A & Button B Specials Switcher with Thumbnails -->
+      <section class="card card--specials" id="specialsCard" aria-label="Today's kitchen specials">
+        <div class="specials-tabs" role="tablist" aria-label="Specials menu categories">
+          <button
+            type="button"
+            class="tab-btn is-active"
+            id="tabVeg"
+            data-category="veg"
+            role="tab"
+            aria-selected="true"
+          >
+            A &middot; Veg Specials
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            id="tabNonVeg"
+            data-category="nonveg"
+            role="tab"
+            aria-selected="false"
+          >
+            B &middot; Non-Veg Specials
+          </button>
+        </div>
+
+        <ul class="specials-list" id="specialsList" aria-live="polite">
+          <li class="specials-item">
+            <div class="specials-dish">
+              <img
+                class="specials-thumb"
+                src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=200&q=80"
+                alt=""
+              />
+              <span class="specials-name">Paneer Butter Masala</span>
+            </div>
+            <span class="specials-price">&#8377;320</span>
+          </li>
+          <li class="specials-item">
+            <div class="specials-dish">
+              <img
+                class="specials-thumb"
+                src="https://plus.unsplash.com/premium_photo-1675727579542-ad785e1cee41?auto=format&fit=crop&w=200&q=80"
+                alt=""
+              />
+              <span class="specials-name">Dal Tadka &amp; Jeera Rice</span>
+            </div>
+            <span class="specials-price">&#8377;260</span>
+          </li>
+          <li class="specials-item">
+            <div class="specials-dish">
+              <img
+                class="specials-thumb"
+                src="https://images.unsplash.com/photo-1630409346824-4f0e7b080087?auto=format&fit=crop&w=200&q=80"
+                alt=""
+              />
+              <span class="specials-name">Subz Dum Biryani</span>
+            </div>
+            <span class="specials-price">&#8377;290</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Container 6: Interactive Customer Reviews Arrow Slider -->
+      <section class="card card--reviews" id="reviewsCard" aria-label="Customer reviews">
+        <div class="reviews-header">
+          <span class="reviews-tag">Guest Reviews</span>
+          <span class="reviews-counter" id="reviewCounter">1 / 3</span>
+        </div>
+
+        <div class="reviews-stage">
+          <button
+            type="button"
+            class="slider-arrow"
+            id="reviewPrev"
+            aria-label="Previous customer review"
+          >
+            <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M11.25 4.25L6.5 9L11.25 13.75" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <blockquote class="review-body" id="reviewBody" aria-live="polite">
+            <span class="review-quote-badge" aria-hidden="true">&ldquo;</span>
+            <p class="review-quote" id="reviewQuote">
+              "Warm homestyle flavours and the freshest rotis in Koregaon Park. Our weekend family favourite."
+            </p>
+            <div class="review-person">
+              <img
+                class="review-avatar"
+                id="reviewAvatar"
+                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80"
+                alt="Ananya Deshmukh"
+              />
+              <div class="review-person-meta">
+                <footer class="review-author" id="reviewAuthor">Ananya Deshmukh</footer>
+                <div class="review-rating" id="reviewRating" aria-label="Rated 4.9 out of 5">
+                  &#9733;&#9733;&#9733;&#9733;&#9733;
+                </div>
+              </div>
+            </div>
+          </blockquote>
+
+          <button
+            type="button"
+            class="slider-arrow"
+            id="reviewNext"
+            aria-label="Next customer review"
+          >
+            <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M6.75 4.25L11.5 9L6.75 13.75" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
